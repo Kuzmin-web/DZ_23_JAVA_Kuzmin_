@@ -1,4 +1,6 @@
 import java.io.File;
+import java.io.FileReader;
+import java.io.BufferedReader;
 import java.util.Scanner;
 
 public class Main {
@@ -10,32 +12,31 @@ public class Main {
             String path = sc.nextLine();
 
             File f = new File(path);
-            Scanner fs = new Scanner(f);
+            FileReader fr = new FileReader(f);
+            BufferedReader reader = new BufferedReader(fr);
 
             String name = "";
             String surname = "";
             String age = "";
+            String line;
 
-            while (fs.hasNextLine()) {
-                String s = fs.nextLine();
-                String[] p = s.split("=");
-
-                if (s.contains("surname")) {
-                    surname = p[1].trim();
-                } else if (s.contains("name")) {
-                    name = p[1].trim();
-                } else if (s.contains("age")) {
-                    age = p[1].trim();
+            while ((line = reader.readLine()) != null) {
+                if (line.contains("surname")) {
+                    surname = line.substring(line.indexOf("=") + 1).trim();
+                } else if (line.contains("name")) {
+                    name = line.substring(line.indexOf("=") + 1).trim();
+                } else if (line.contains("age")) {
+                    age = line.substring(line.indexOf("=") + 1).trim();
                 }
             }
 
             System.out.println("{");
-            System.out.println(" \"name\": " + name + ",");
-            System.out.println(" \"surname\": " + surname + ",");
-            System.out.println(" \"age\": " + age);
+            System.out.println(" \"name\": \"" + name + "\",");
+            System.out.println(" \"surname\": \"" + surname + "\",");
+            System.out.println(" \"age\": \"" + age + "\"");
             System.out.println("}");
 
-            fs.close();
+            reader.close();
         }
     }
 }
